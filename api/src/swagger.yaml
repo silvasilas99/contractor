@@ -1,0 +1,101 @@
+openapi: 3.0.0
+info:
+  title: Contractor Car Management API
+  description: API for managing cars on Hyperledger Fabric with audit logs.
+  version: 1.0.0
+paths:
+  /cars:
+    post:
+      summary: Create a new car
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: string }
+                make: { type: string }
+                model: { type: string }
+                color: { type: string }
+                owner: { type: string }
+      responses:
+        '201': { description: Created }
+    get:
+      summary: List cars with optional date filters
+      parameters:
+        - name: startDate
+          in: query
+          schema: { type: string, format: date-time }
+        - name: endDate
+          in: query
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: List of cars
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Car' }
+  /cars/{id}:
+    put:
+      summary: Update a car
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                make: { type: string }
+                model: { type: string }
+                color: { type: string }
+                owner: { type: string }
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: Remove a car
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Deleted }
+  /cars/export:
+    post:
+      summary: Export cars to CSV (asynchronous)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate: { type: string, format: date-time }
+                endDate: { type: string, format: date-time }
+                carId: { type: string }
+      responses:
+        '200': { description: Job started }
+  /audit:
+    get:
+      summary: Get audit logs from MongoDB
+      responses:
+        '200': { description: List of logs }
+components:
+  schemas:
+    Car:
+      type: object
+      properties:
+        id: { type: string }
+        make: { type: string }
+        model: { type: string }
+        color: { type: string }
+        owner: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }

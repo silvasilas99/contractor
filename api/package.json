@@ -1,0 +1,36 @@
+{
+    "name": "contractor-api",
+    "version": "1.0.0",
+    "description": "REST API for contractor POC",
+    "main": "dist/server.js",
+    "scripts": {
+        "start": "node dist/server.js",
+        "dev": "ts-node-dev src/server.ts",
+        "build": "tsc",
+        "enroll-admin": "ts-node src/utils/enrollAdmin.ts"
+    },
+    "dependencies": {
+        "@koa/cors": "^5.0.0",
+        "dotenv": "^16.3.1",
+        "fabric-network": "^2.2.19",
+        "json2csv": "^6.0.0-alpha.2",
+        "koa": "^2.14.2",
+        "koa-bodyparser": "^4.4.1",
+        "koa-router": "^12.0.0",
+        "koa2-swagger-ui": "^5.9.0",
+        "mongoose": "^8.0.0",
+        "yamljs": "^0.3.0"
+    },
+    "devDependencies": {
+        "@types/json2csv": "^5.0.7",
+        "@types/koa": "^2.13.10",
+        "@types/koa__cors": "^4.0.2",
+        "@types/koa-bodyparser": "^4.3.11",
+        "@types/koa-router": "^7.4.7",
+        "@types/node": "^20.8.10",
+        "@types/yamljs": "^0.2.34",
+        "ts-node": "^10.9.2",
+        "ts-node-dev": "^2.0.0",
+        "typescript": "^5.2.2"
+    }
+}
